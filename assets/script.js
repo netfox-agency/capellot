@@ -107,18 +107,17 @@
         var el = form.querySelector('[name="' + n + '"]');
         return el ? el.value.trim() : '';
       }
+      /* 26/11/2026 : formulaire à 3 champs (Nom, Téléphone, Ville). L'objet
+         reprend la page à la place du besoin, qui n'existe plus. */
       var commune = val('ville');
-      var besoin = val('besoin');
       var data = new FormData();
       data.append('access_key', key);
       data.append('botcheck', form.querySelector('[name="botcheck"]').checked ? '1' : '');
-      data.append('subject', 'Demande de devis · ' + (besoin || 'Toiture') + ' · ' + commune);
+      data.append('subject', 'Demande de devis · ' + (PAGE || 'Toiture') + ' · ' + commune);
       data.append('from_name', 'Site Ent. CAPELLOT');
       data.append('Nom', val('nom'));
       data.append('Téléphone', telLisible(val('tel')));
-      data.append('Commune', commune);
-      data.append('Besoin', besoin);
-      if (val('message')) data.append('Précisions', val('message'));
+      data.append('Ville', commune);
       data.append('Page', PAGE);
       data.append('Origine', origine());
       if (src.gclid) data.append('Référence Google Ads', src.gclid);
